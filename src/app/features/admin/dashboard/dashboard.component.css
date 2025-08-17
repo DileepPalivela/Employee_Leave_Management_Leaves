@@ -1,0 +1,45 @@
+.dashboard {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header button {
+  padding: 6px 12px;
+  background-color: crimson;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+header button:hover {
+  background-color: darkred;
+}
+
+main {
+  margin-top: 20px;
+}
+
+.cards {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.card {
+  flex: 1;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,20 @@
+{
+  "/api/users": {
+    "target": "http://localhost:8081",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api/users": "/lms/users" }
+  },
+  "/api/leaves": {
+    "target": "http://localhost:8082",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api/leaves": "/lms/leaves" }
+  },
+  "/api/managers": {
+    "target": "http://localhost:8084",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api/managers": "/lms/managers" }
+  }
+}

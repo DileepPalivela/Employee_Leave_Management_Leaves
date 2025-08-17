@@ -1,0 +1,7 @@
+ <section class="change-password">
+    <h3>Change Password</h3>
+    <input type="password" [(ngModel)]="newPassword" placeholder="Enter new password" />
+    <button (click)="changePassword()">Update Password</button>
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  </section>
+
