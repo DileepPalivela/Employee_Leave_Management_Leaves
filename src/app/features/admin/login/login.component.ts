@@ -1,26 +1,27 @@
 import { Component } from '@angular/core';
 import { AuthServiceService } from '../../../auth.service.service';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule,RouterModule,CommonModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
- email = '';
-password = '';
+email = '';
+  password = '';
 
-  constructor(private authService: AuthServiceService, private router: Router) {}
+  constructor(private route: Router, private authService: AuthServiceService) {}
 
-  onLogin() {
+ onLogin() {
     this.authService.login(this.email, this.password).subscribe({
-      next: (user) => {
-        console.log('Login success', user);
-        this.router.navigate(['/admin/dashboard']);
+      next: () => {
+        console.log('Admin login successful');
+        this.route.navigate(['/admin/dashboard']);
       },
       error: () => {
         alert('Invalid credentials');

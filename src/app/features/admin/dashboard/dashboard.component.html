@@ -1,13 +1,16 @@
 <div class="dashboard">
-  <header>
-    <h1>Admin Dashboard</h1>
+  <div class="navbar">
+  <div class="logo">AdminPortal</div>
+  <div class="title">Dashboard</div>
+  <div class="profile">
+    <span>{{ adminName | uppercase }}</span>
     <button (click)="logout()">Logout</button>
-  </header>
+  </div>
+</div>
 
   <main>
-    <h2>Welcome, Admin</h2>
-    <p><strong>Email:</strong></p>
-    <p><strong>Role:</strong></p>
+    <h2>Welcome {{adminName |uppercase}}</h2>
+    
 
     <section class="change-password">
       <h3>Change Password</h3>

@@ -15,13 +15,18 @@ export class DashboardComponent implements OnInit {
   managerEmail: string | null = null;
   newPassword = '';
   successMessage = '';
-
+  empname: string = '';
   constructor(private auth: AuthServiceService, private router: Router) {}
 
-  ngOnInit(): void {
-    if (!this.auth.isLoggedIn()) {
+ ngOnInit(): void {
+    const userInfo = this.auth.getUserDetails();
+  if (userInfo?.name) {
+      this.empname = userInfo.name;
+   console.log('Decoded user:', this.empname);
+  }
+   if (!this.auth.isLoggedIn()) {
       alert('You are not logged in. Please login again.');
-      this.router.navigate(['/manager/login']); // adjust route if different
+      this.router.navigate(['/employee/login']); 
       return;
     }
     this.managerEmail = this.auth.getEmailFromToken();
@@ -49,6 +54,6 @@ export class DashboardComponent implements OnInit {
 
   logout(): void {
     this.auth.logout();
-    this.router.navigate(['/manager/login']); // adjust route if different
+    this.router.navigate(['/employee/login']); // adjust route if different
   }
 }

@@ -14,24 +14,19 @@ import { CommonModule } from '@angular/common';
 })
 export class LoginComponent {
  email = '';
-password = '';
+  password = '';
 
-  constructor(private authService: AuthServiceService, private router: Router) {}
+  constructor(private route: Router, private authService: AuthServiceService) {}
 
   onLogin() {
     this.authService.login(this.email, this.password).subscribe({
-  next: (res: any) => {
-    console.log('Login success:', res);
-    // Assuming backend sends { token: "..." }
-    localStorage.setItem('token', res.token);
-    alert('Login successful');
-    this.router.navigate(['/dashboard']);
-  },
-  error: (err) => {
-    console.error('Login failed:', err);
-    alert(err?.error || 'Invalid credentials');
+      next: () => {
+        console.log('Employee login successful');
+        this.route.navigate(['/employee/dashboard']);
+      },
+      error: () => {
+        alert('Invalid credentials');
+      }
+    });
   }
-});
-  }
-  
 }

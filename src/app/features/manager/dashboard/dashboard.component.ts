@@ -15,13 +15,18 @@ export class DashboardComponent implements OnInit {
   managerEmail: string | null = null;
   newPassword = '';
   successMessage = '';
-
+  manName:string='';
   constructor(private auth: AuthServiceService, private router: Router) {}
 
   ngOnInit(): void {
+    const userInfo = this.auth.getUserDetails();
+  if (userInfo?.name) {
+      this.manName = userInfo.name;
+   console.log('Decoded user:', this.manName);
+  }
     if (!this.auth.isLoggedIn()) {
       alert('You are not logged in. Please login again.');
-      this.router.navigate(['/manager/login']); // adjust route if different
+      this.router.navigate(['/manager/login']); 
       return;
     }
     this.managerEmail = this.auth.getEmailFromToken();

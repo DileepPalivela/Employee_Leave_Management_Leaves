@@ -1,14 +1,53 @@
+<div class="dashboard">
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">Portal</div>
+    <div class="title">Dashboard</div>
+    <div class="profile">
+      <span>{{ manName | uppercase }}</span>
+      <button (click)="logout()">Logout</button>
+    </div>
+  </div>
 
+  <!-- Main Content -->
+  <main>
+    <h2>Welcome {{ manName | uppercase }}</h2>
 
- <section class="change-password">
-    <h3>Change Password</h3>
-    <input type="password" [(ngModel)]="newPassword" placeholder="Enter new password" />
-    <button (click)="changePassword()">Update Password</button>
-    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
- <ul>
-  <li>View team performance</li>
-  <li>Approve requests</li>
-  <li>Generate reports</li>
-</ul>
-  </section>
+    <!-- Change Password Section -->
+    <section class="change-password">
+      <h3>Change Password</h3>
+      <input 
+        type="password" 
+        [(ngModel)]="newPassword" 
+        placeholder="Enter new password" />
+      <button (click)="changePassword()">Update Password</button>
+      <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    </section>
 
+    <!-- Dashboard Cards -->
+    <section class="cards">
+      <div class="card">
+        <h3>Manage Users</h3>
+        <p>Create, update, or remove system users.</p>
+      </div>
+      <div class="card">
+        <h3>Leaves Overview</h3>
+        <p>View all leave requests from employees.</p>
+      </div>
+      <div class="card">
+        <h3>Reports</h3>
+        <p>Generate system usage reports.</p>
+      </div>
+    </section>
+
+    <!-- Extra Manager Options -->
+    <section class="extra-options">
+      <h3>Manager Tools</h3>
+      <ul>
+        <li>View team performance</li>
+        <li>Approve requests</li>
+        <li>Generate reports</li>
+      </ul>
+    </section>
+  </main>
+</div>

@@ -11,6 +11,8 @@ import { DashboardComponent as EmployeeDashboardComponent } from './features/emp
 // Manager components
 import { LoginComponent as ManagerLoginComponent } from './features/manager/login/login.component';
 import { DashboardComponent as ManagerDashboardComponent } from './features/manager/dashboard/dashboard.component';
+import { RegisterComponent } from './register/register.component';
+import { HomeComponent } from './home/home.component';
 
 export const routes: Routes = [
   // Admin routes
@@ -27,5 +29,13 @@ export const routes: Routes = [
   { path: 'manager/dashboard', component: ManagerDashboardComponent, data: { role: 'manager' } },
 
   // Default redirect
-  { path: '', redirectTo: 'employee/login', pathMatch: 'full' }
+  {
+     path:'register',
+     component:RegisterComponent
+  },
+    {
+     path:'Home',
+     component:HomeComponent
+  },
+  { path: '', redirectTo: '/Home', pathMatch: 'full' }
 ];

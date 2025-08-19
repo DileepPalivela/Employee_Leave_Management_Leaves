@@ -1,5 +1,30 @@
-<app-header></app-header>
-<main style="padding-bottom: 50px;">
+<!-- Public Layout (Home, Login, Register) -->
+<ng-container *ngIf="isPublicRoute()">
+  <app-header></app-header>
   <router-outlet></router-outlet>
-</main>
-<app-footer></app-footer>
+  <app-footer></app-footer>
+</ng-container>
+
+<!-- Admin Layout -->
+<ng-container *ngIf="isAdminRoute()">
+  <app-admin-navbar></app-admin-navbar>
+  <div class="dashboard-container">
+    <router-outlet></router-outlet>
+  </div>
+</ng-container>
+
+<!-- Employee Layout -->
+<ng-container *ngIf="isEmployeeRoute()">
+  <app-employee-navbar></app-employee-navbar>
+  <div class="dashboard-container">
+    <router-outlet></router-outlet>
+  </div>
+</ng-container>
+
+<!-- Manager Layout -->
+<ng-container *ngIf="isManagerRoute()">
+  <app-manager-navbar></app-manager-navbar>
+  <div class="dashboard-container">
+    <router-outlet></router-outlet>
+  </div>
+</ng-container>
