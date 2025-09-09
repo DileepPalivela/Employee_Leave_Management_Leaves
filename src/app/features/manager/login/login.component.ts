@@ -17,6 +17,7 @@ email = '';
   constructor(private route: Router, private authService: AuthServiceService) {}
 
   onLogin() {
+      if (this.email.endsWith("@manager.com")) {
     this.authService.login(this.email, this.password).subscribe({
       next: () => {
       
@@ -27,5 +28,9 @@ email = '';
         alert('Invalid credentials');
       }
     });
+  } 
+   else {
+    alert("Only Managers are Allowed!");
   }
+}
 }
